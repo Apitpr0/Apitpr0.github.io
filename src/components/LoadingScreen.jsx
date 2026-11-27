@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 
+const fullText = "<Initializing portfolio environment... />";
+
 export const LoadingScreen = ({ onComplete }) => {
   const [text, setText] = useState("");
-  const fullText = "<Initializing portfolio environment... />";
 
   useEffect(() => {
     let index = 0;
+    let completionTimeout;
     const interval = setInterval(() => {
       index++;
       setText(fullText.substring(0, index));
@@ -13,7 +15,7 @@ export const LoadingScreen = ({ onComplete }) => {
       if (index === fullText.length) {
         clearInterval(interval);
 
-        setTimeout(() => {
+        completionTimeout = setTimeout(() => {
           if (typeof onComplete === "function") {
             onComplete();
           }
@@ -21,12 +23,15 @@ export const LoadingScreen = ({ onComplete }) => {
       }
     }, 45);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(completionTimeout);
+    };
+  }, [onComplete]);
 
   return (
     <div className="fixed inset-0 z-50  flex flex-col items-center justify-center text-center px-4">
-      <div className="mb-4 text-4xl font-mono font-bol text-foreground">
+      <div className="mb-4 text-4xl font-mono font-bold text-foreground">
         {text}
         <span className="animate-blink ml-1">|</span>
       </div>

@@ -74,26 +74,6 @@ export const Contact = () => {
           >
             <i className="fab fa-linkedin"></i>
           </a>
-
-          {/* WhatsApp */}
-          <a
-            href="https://wa.me/601162674383" // Replace with your real WhatsApp number
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground hover:text-green-400 text-3xl transition duration-300"
-          >
-            <i className="fab fa-whatsapp"></i>
-          </a>
-
-          {/* Telegram */}
-          <a
-            href="https://t.me/Apitpro" // Replace with your real Telegram username
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground hover:text-blue-500 text-3xl transition duration-300"
-          >
-            <i className="fab fa-telegram-plane"></i>
-          </a>
         </div>
 
         <form className="space-y-6" onSubmit={handleSubmit}>

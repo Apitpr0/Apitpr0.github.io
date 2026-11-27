@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
   return (
     <div
@@ -12,7 +10,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
       <button
         onClick={() => setMenuOpen(false)}
         className="absolute top-6 right-8 text-foreground text-3xl focus:outline-none cursor-pointer"
-        aria-lanbel="Close menu"
+        aria-label="Close menu"
       >
         &times;
       </button>

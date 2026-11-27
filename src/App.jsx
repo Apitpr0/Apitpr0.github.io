@@ -1,5 +1,5 @@
 import "./index.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { Navbar } from "./components/Navbar";
 import { MobileMenu } from "./components/MobileMenu";
@@ -36,6 +36,7 @@ function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = useIsDarkMode();
+  const handleLoadingComplete = useCallback(() => setIsLoaded(true), []);
 
   // Smooth scrolling logic
   useEffect(() => {
@@ -81,7 +82,7 @@ function App() {
       {!isLoaded ? (
         // ⬛ Loading screen with plain background
         <div className="min-h-screen bg-white dark:bg-black">
-          <LoadingScreen onComplete={() => setIsLoaded(true)} />
+          <LoadingScreen onComplete={handleLoadingComplete} />
         </div>
       ) : (
         // 🌄 Main site content with light-mode background image only
